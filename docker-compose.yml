@@ -1,0 +1,127 @@
+services:
+  # PostgreSQL Database Service
+  db:
+    image: postgres:17-alpine
+    container_name: adaba_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-adaba_ai}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-adaba_ai}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # FastAPI Application Service
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: adaba_api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment: &backend_environment
+      # Database connection (supports direct DB_URL or assembled from DB_USER/DB_PASSWORD/DB_NAME)
+      DB_URL: ${DB_URL:-postgresql+asyncpg://${DB_USER:-postgres}:${DB_PASSWORD:-postgres}@db:5432/${DB_NAME:-adaba_ai}}
+
+      # Application config
+      APP_NAME: ${APP_NAME:-Justice Intake}
+      APP_TAGLINE: ${APP_TAGLINE:-Justice starts with being heard.}
+      APP_SUPPORT_EMAIL: ${APP_SUPPORT_EMAIL:-support@example.invalid}
+      APP_FRONTEND_URL: ${APP_FRONTEND_URL:-http://localhost:3000}
+
+      # Auth & Security
+      AUTH_SECRET_KEY: ${AUTH_SECRET_KEY:?Set a long random signing key in .env}
+      AUTH_ALGORITHM: ${AUTH_ALGORITHM:-HS256}
+      AUTH_ACCESS_TOKEN_EXPIRE_MINUTES: ${AUTH_ACCESS_TOKEN_EXPIRE_MINUTES:-60}
+      AUTH_REFRESH_TOKEN_EXPIRE_DAYS: ${AUTH_REFRESH_TOKEN_EXPIRE_DAYS:-30}
+
+      # Email messaging
+      EMAIL_PROVIDER: ${EMAIL_PROVIDER:-console}
+      EMAIL_DEFAULT_FROM: ${EMAIL_DEFAULT_FROM:-noreply@example.invalid}
+      EMAIL_RESEND_API_KEY: ${EMAIL_RESEND_API_KEY:-}
+      EMAIL_MAILGUN_API_KEY: ${EMAIL_MAILGUN_API_KEY:-}
+      EMAIL_MAILGUN_DOMAIN: ${EMAIL_MAILGUN_DOMAIN:-}
+
+      # Storage config
+      STORAGE_PROVIDER: ${STORAGE_PROVIDER:-local}
+      STORAGE_DEFAULT_BUCKET: ${STORAGE_DEFAULT_BUCKET:-adaba-assets}
+      STORAGE_PUBLIC_URL_BASE: ${STORAGE_PUBLIC_URL_BASE:-}
+      STORAGE_SIGNED_URL_EXPIRATION_SECONDS: ${STORAGE_SIGNED_URL_EXPIRATION_SECONDS:-3600}
+      STORAGE_S3_ACCESS_KEY_ID: ${STORAGE_S3_ACCESS_KEY_ID:-}
+      STORAGE_S3_SECRET_ACCESS_KEY: ${STORAGE_S3_SECRET_ACCESS_KEY:-}
+      STORAGE_S3_REGION: ${STORAGE_S3_REGION:-us-east-1}
+      STORAGE_S3_ENDPOINT_URL: ${STORAGE_S3_ENDPOINT_URL:-}
+      STORAGE_GCS_PROJECT_ID: ${STORAGE_GCS_PROJECT_ID:-}
+      STORAGE_GCS_CREDENTIALS_FILE: ${STORAGE_GCS_CREDENTIALS_FILE:-}
+      STORAGE_GCS_CREDENTIALS_JSON: ${STORAGE_GCS_CREDENTIALS_JSON:-}
+      STORAGE_LOCAL_STORAGE_DIR: ${STORAGE_LOCAL_STORAGE_DIR:-./storage/blobs}
+      STORAGE_LOCAL_BASE_URL: ${STORAGE_LOCAL_BASE_URL:-http://localhost:8000/media}
+
+      # Case numbering config
+      CASE_PREFIX: ${CASE_PREFIX:-}
+      CASE_INCLUDE_DATE: ${CASE_INCLUDE_DATE:-true}
+      CASE_DATE_FORMAT: ${CASE_DATE_FORMAT:-%y%m}
+      CASE_SEQUENCE_DIGITS: ${CASE_SEQUENCE_DIGITS:-6}
+      CASE_SEPARATOR: ${CASE_SEPARATOR:--}
+
+      # Optional Bedrock reference retrieval pilot (no embedded AWS credentials)
+      RAG_ENABLED: ${RAG_ENABLED:-false}
+      RAG_REGION: ${RAG_REGION:-eu-north-1}
+      RAG_KNOWLEDGE_BASE_ID: ${RAG_KNOWLEDGE_BASE_ID:-}
+      RAG_SOURCE_S3_PREFIX: ${RAG_SOURCE_S3_PREFIX:-}
+      RAG_ALLOWED_USER_IDS: ${RAG_ALLOWED_USER_IDS:-[]}
+      RAG_MAX_RESULTS: ${RAG_MAX_RESULTS:-5}
+      TRIAGE_ENABLED: ${TRIAGE_ENABLED:-false}
+      TRIAGE_PROVIDER: ${TRIAGE_PROVIDER:-cfa}
+      TRIAGE_ALLOWED_USER_IDS: ${TRIAGE_ALLOWED_USER_IDS:-[]}
+      TRIAGE_ORGANIZATION_KEY: ${TRIAGE_ORGANIZATION_KEY:-default}
+      CFA_SANDBOX_API_KEY: ${CFA_SANDBOX_API_KEY:-}
+      CFA_SANDBOX_BASE_URL: ${CFA_SANDBOX_BASE_URL:-https://gateway.sandbox.codeforafrica.org}
+      CFA_PRIVATE_KNOWLEDGE_BASE_ID: ${CFA_PRIVATE_KNOWLEDGE_BASE_ID:-}
+      CFA_SHARED_KNOWLEDGE_BASE_ID: ${CFA_SHARED_KNOWLEDGE_BASE_ID:-}
+      TRIAGE_CFA_MODEL_ID: ${TRIAGE_CFA_MODEL_ID:-bedrock-amazon-nova-lite-v1-0}
+      TRIAGE_APPROVED_CFA_PASSAGES: ${TRIAGE_APPROVED_CFA_PASSAGES:-[]}
+      TRIAGE_APPROVED_AFFIDAVIT_TEMPLATES: ${TRIAGE_APPROVED_AFFIDAVIT_TEMPLATES:-[]}
+      TRIAGE_AFFIDAVIT_FALLBACK_ENABLED: ${TRIAGE_AFFIDAVIT_FALLBACK_ENABLED:-true}
+      TRIAGE_ALLOW_FICTIONAL_SOURCES: ${TRIAGE_ALLOW_FICTIONAL_SOURCES:-false}
+      TRIAGE_FICTIONAL_REPORTS_ONLY: ${TRIAGE_FICTIONAL_REPORTS_ONLY:-true}
+      TRIAGE_REGION: ${TRIAGE_REGION:-eu-north-1}
+      TRIAGE_MODEL_ID: ${TRIAGE_MODEL_ID:-eu.amazon.nova-lite-v1:0}
+      TRIAGE_KNOWLEDGE_BASE_ID: ${TRIAGE_KNOWLEDGE_BASE_ID:-}
+      TRIAGE_SOURCE_S3_PREFIX: ${TRIAGE_SOURCE_S3_PREFIX:-}
+      TRIAGE_LIBRARY_ID: ${TRIAGE_LIBRARY_ID:-}
+      TRIAGE_LIBRARY_VERSION: ${TRIAGE_LIBRARY_VERSION:-}
+    ports:
+      - "${PORT:-8000}:8000"
+    volumes:
+      - .:/app
+    command: sh -c "uv run alembic upgrade head && uv run uvicorn main:app --host 0.0.0.0 --port 8000 --reload"
+
+  triage_worker:
+    profiles: ["triage"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      api:
+        condition: service_started
+    environment: *backend_environment
+    volumes:
+      - .:/app
+    command: uv run python -m triage.worker
+
+volumes:
+  postgres_data:
+    name: adaba_postgres_data

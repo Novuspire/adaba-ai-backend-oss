@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}{{ theme.brand_name }}{% endblock %}</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: {{ theme.body_bg }};
+      font-family: {{ theme.font_family }};
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      color: {{ theme.text_primary }};
+    }
+    .wrapper {
+      background-color: {{ theme.body_bg }};
+      padding: 40px 12px;
+    }
+    .main-table {
+      margin: 0 auto;
+      width: 100%;
+      max-width: 580px;
+      border-spacing: 0;
+    }
+    .header {
+      text-align: center;
+      padding-bottom: 24px;
+    }
+    .brand-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: {{ theme.primary_navy }};
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+    .brand-tagline {
+      font-size: 13px;
+      color: {{ theme.text_secondary }};
+      margin-top: 4px;
+    }
+    .card {
+      background-color: {{ theme.card_bg }};
+      border-radius: 12px;
+      border: 1px solid {{ theme.border_color }};
+      padding: 40px 36px;
+      box-shadow: 0 4px 12px rgba(22, 58, 95, 0.04);
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: {{ theme.primary_navy }};
+      margin-top: 0;
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+    p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: {{ theme.text_primary }};
+      margin: 0 0 16px 0;
+    }
+    .otp-container {
+      background-color: {{ theme.accent_gold_light }};
+      border: 1.5px dashed {{ theme.accent_gold }};
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      margin: 28px 0;
+    }
+    .otp-code {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 8px;
+      color: {{ theme.primary_navy }};
+      font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+      display: inline-block;
+      padding-left: 8px;
+    }
+    .otp-expiry {
+      font-size: 13px;
+      color: {{ theme.accent_gold }};
+      margin-top: 8px;
+      font-weight: 600;
+    }
+    .btn-primary {
+      display: inline-block;
+      background-color: {{ theme.primary_navy }};
+      color: #FFFFFF !important;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 12px 28px;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+    .info-callout {
+      background-color: {{ theme.soft_blue }};
+      border-left: 4px solid {{ theme.primary_navy }};
+      border-radius: 0 8px 8px 0;
+      padding: 14px 18px;
+      margin: 24px 0;
+      font-size: 13px;
+      color: {{ theme.primary_navy }};
+      line-height: 1.5;
+    }
+    .footer {
+      text-align: center;
+      padding-top: 28px;
+      font-size: 12px;
+      color: {{ theme.text_secondary }};
+      line-height: 1.6;
+    }
+    .footer a {
+      color: {{ theme.text_secondary }};
+      text-decoration: underline;
+    }
+    .divider {
+      height: 1px;
+      background-color: {{ theme.border_color }};
+      margin: 28px 0;
+    }
+  </style>
+</head>
+<body>
+  {% block preheader %}{% endblock %}
+  <div class="wrapper">
+    <table class="main-table" align="center">
+      <!-- Header -->
+      <tr>
+        <td class="header">
+          <div class="brand-title">{{ theme.brand_name }}</div>
+          <div class="brand-tagline">Justice starts with being <span style="color: {{ theme.accent_gold }};">heard.</span></div>
+        </td>
+      </tr>
+
+      <!-- Main Card Content -->
+      <tr>
+        <td>
+          <table width="100%" class="card">
+            <tr>
+              <td>
+                {% block content %}{% endblock %}
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+
+      <!-- Footer -->
+      <tr>
+        <td class="footer">
+          <p style="margin: 0; color: {{ theme.text_secondary }}; font-size: 12px;">
+            Copyright {{ current_year }} {{ theme.brand_name }}. All rights reserved.
+          </p>
+          <p style="margin: 4px 0 0 0; color: {{ theme.text_secondary }}; font-size: 12px;">
+            Need help? Contact <a href="mailto:{{ theme.support_email }}">{{ theme.support_email }}</a>
+          </p>
+        </td>
+      </tr>
+    </table>
+  </div>
+</body>
+</html>

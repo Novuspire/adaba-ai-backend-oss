@@ -1,0 +1,28 @@
+[project]
+name = "adaba-ai"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "aiofiles>=25.1.0",
+    "aiosqlite>=0.22.1",
+    "alembic>=1.19.2",
+    "asyncpg>=0.31.0",
+    "bcrypt>=5.0.0",
+    "boto3>=1.43.93",
+    "fastapi[standard]>=0.141.1",
+    "google-cloud-storage>=3.14.1",
+    "pillow>=12,<13",
+    "pyjwt>=2.14.0",
+    "python-docx>=1.2,<2",
+    "reportlab>=4.4,<5",
+    "sqlalchemy[asyncio]>=2.0.52",
+    "uvicorn>=0.52.4",
+]
+
+[dependency-groups]
+dev = [
+    "boto3-stubs>=1.43.93",
+    "pypdf>=6,<7",
+]

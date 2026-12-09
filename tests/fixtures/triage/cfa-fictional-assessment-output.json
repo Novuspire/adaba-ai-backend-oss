@@ -1,0 +1,381 @@
+{
+  "fictional": true,
+  "approved_test_passages": [
+    {
+      "file_id": "fixture-document",
+      "passage_sha256": "1614c8081f3411462fe37b4123fd560dba419b2ac52fcdd47b60443c3110dc5d",
+      "title": "Fictional Cedar rule (not law)",
+      "jurisdiction": "TEST",
+      "source_version": "test-v1",
+      "fictional": true
+    }
+  ],
+  "confirmed_jurisdiction": {
+    "status": "complete",
+    "error_code": null,
+    "assessment": {
+      "id": "2ec80267-44b0-4be6-8eba-ca4e3b62694a",
+      "context": {
+        "library_id": "fictional-cfa-pilot",
+        "library_version": "test-v1",
+        "jurisdictions": [
+          "TEST"
+        ],
+        "jurisdiction_status": "confirmed",
+        "report_language": "en",
+        "output_language": "en"
+      },
+      "result": {
+        "schema_version": "1",
+        "review_status": "pending_human_review",
+        "summary": [
+          {
+            "text": "The reporter asked an invented sender to stop contacting them. After that request, the sender sent two more unwanted messages.",
+            "references": [
+              {
+                "item_id": "testimony:a64f8016-7cb2-498f-8e0a-9e1f06da9c59",
+                "quote": "[FICTIONAL TEST] Yesterday I asked an invented sender to stop contacting me. After that request, the sender sent me two more unwanted messages. I have no evidence files ready."
+              }
+            ]
+          }
+        ],
+        "timeline": [
+          {
+            "text": "The reporter asked the sender to stop contacting them.",
+            "references": [
+              {
+                "item_id": "testimony:a64f8016-7cb2-498f-8e0a-9e1f06da9c59",
+                "quote": "[FICTIONAL TEST] Yesterday I asked an invented sender to stop contacting me. After that request, the sender sent me two more unwanted messages. I have no evidence files ready."
+              }
+            ],
+            "reported_time": "Yesterday",
+            "date_precision": "approximate"
+          },
+          {
+            "text": "The sender sent two more unwanted messages.",
+            "references": [
+              {
+                "item_id": "testimony:a64f8016-7cb2-498f-8e0a-9e1f06da9c59",
+                "quote": "[FICTIONAL TEST] Yesterday I asked an invented sender to stop contacting me. After that request, the sender sent me two more unwanted messages. I have no evidence files ready."
+              }
+            ],
+            "reported_time": "After that request",
+            "date_precision": "approximate"
+          }
+        ],
+        "possible_violations": [
+          {
+            "category": "Fictional repeated unwanted contact",
+            "reasoning": "The reporter asked the sender to stop contacting them, but the sender sent two more unwanted messages afterward.",
+            "report_references": [
+              {
+                "item_id": "testimony:a64f8016-7cb2-498f-8e0a-9e1f06da9c59",
+                "quote": "[FICTIONAL TEST] Yesterday I asked an invented sender to stop contacting me. After that request, the sender sent me two more unwanted messages. I have no evidence files ready."
+              }
+            ],
+            "legal_references": [
+              {
+                "source_id": "Fictional Cedar rule (not law) (cfa://fixture-store/fixture-document)",
+                "source_version": "test-v1:1614c8081f3411462fe37b4123fd560dba419b2ac52fcdd47b60443c3110dc5d",
+                "passage": "[FICTIONAL TEST] ADABA CEDAR RULE \u2014 NOT LAW Reference: CFA-CEDAR-3816 Jurisdiction: TEST only. Version: test-v1. This is an invented rule for verifying the Adaba assessment workflow. It is not Nigerian law or legal advice. In this fictional exercise, the category \"Fictional repeated unwanted contact\" may apply when someone clearly asks another person to stop contacting them and receives at least two more unwanted messages afterward. The reviewer should record the stop request and the later messages, and ask for missing dates or context. Evidence uploads are optional. Do not assume the reported events are proven. No penalty, police reporting requirement or court deadline is specified."
+              }
+            ],
+            "uncertainties": [
+              "The exact dates of the stop request and the unwanted messages are not specified."
+            ]
+          }
+        ],
+        "clarification_questions": [
+          "Can you provide the exact dates when the stop request was made and when the unwanted messages were received?"
+        ],
+        "limitations": [
+          "The supplied rule cards are fictional and should not be presented as real law.",
+          "No evidence files were provided.",
+          "The reported events are not proven.",
+          "Controlled fictional pilot. Any suggested categories refer to invented test rules, not real law."
+        ],
+        "unprocessed_evidence_ids": [],
+        "affidavit_statements": [
+          {
+            "text": "Yesterday, I asked the sender to stop contacting me. After that request, the sender sent me two more unwanted messages.",
+            "references": [
+              {
+                "item_id": "testimony:a64f8016-7cb2-498f-8e0a-9e1f06da9c59",
+                "quote": "[FICTIONAL TEST] Yesterday I asked an invented sender to stop contacting me. After that request, the sender sent me two more unwanted messages. I have no evidence files ready."
+              }
+            ]
+          }
+        ],
+        "case_preparation": {
+          "version": "2",
+          "review_status": "pending_human_review",
+          "affidavit": {
+            "status": "draft_for_review",
+            "drafting_mode": "approved_template",
+            "title": "Fictional affidavit drafting exercise \u2014 not a court form",
+            "heading_lines": [
+              "FICTIONAL TEST \u2014 NOT FOR FILING"
+            ],
+            "sections": [
+              {
+                "heading": "Statement of facts",
+                "content": "facts",
+                "text": "1. Yesterday, I asked the sender to stop contacting me. After that request, the sender sent me two more unwanted messages."
+              },
+              {
+                "heading": "Details to confirm",
+                "content": "missing_details",
+                "text": "deponent_full_name: [TO BE CONFIRMED]\ndeponent_address: [TO BE CONFIRMED]\nbasis_of_knowledge_for_each_paragraph: [TO BE CONFIRMED]\nincident_dates: [TO BE CONFIRMED]"
+              },
+              {
+                "heading": "Execution",
+                "content": "execution_placeholder",
+                "text": "[Signing and any required swearing to be arranged after legal review.]"
+              }
+            ],
+            "rendered_text": "UNSWORN DRAFT \u2014 requires survivor confirmation and lawyer review; not ready for signing or filing.\n\nFICTIONAL TEST \u2014 NOT FOR FILING\n\nFictional affidavit drafting exercise \u2014 not a court form\n\nStatement of facts\n1. Yesterday, I asked the sender to stop contacting me. After that request, the sender sent me two more unwanted messages.\n\nDetails to confirm\ndeponent_full_name: [TO BE CONFIRMED]\ndeponent_address: [TO BE CONFIRMED]\nbasis_of_knowledge_for_each_paragraph: [TO BE CONFIRMED]\nincident_dates: [TO BE CONFIRMED]\n\nExecution\n[Signing and any required swearing to be arranged after legal review.]",
+            "notice": "UNSWORN DRAFT \u2014 requires survivor confirmation and lawyer review; not ready for signing or filing.",
+            "template": {
+              "id": "fictional-structure",
+              "version": "test-v1",
+              "jurisdiction": "TEST",
+              "language": "en",
+              "title": "Fictional affidavit drafting exercise \u2014 not a court form",
+              "heading_lines": [
+                "FICTIONAL TEST \u2014 NOT FOR FILING"
+              ],
+              "required_fields": [
+                "incident_dates"
+              ],
+              "sections": [],
+              "drafting_guidance": [],
+              "approval_reference": "engineering-fixture-only",
+              "fictional": true
+            },
+            "paragraphs": [
+              {
+                "number": 1,
+                "text": "Yesterday, I asked the sender to stop contacting me. After that request, the sender sent me two more unwanted messages.",
+                "references": [
+                  {
+                    "item_id": "testimony:a64f8016-7cb2-498f-8e0a-9e1f06da9c59",
+                    "quote": "[FICTIONAL TEST] Yesterday I asked an invented sender to stop contacting me. After that request, the sender sent me two more unwanted messages. I have no evidence files ready."
+                  }
+                ],
+                "knowledge_basis": "requires_survivor_confirmation"
+              }
+            ],
+            "missing_fields": [
+              {
+                "field": "deponent_full_name",
+                "value": null
+              },
+              {
+                "field": "deponent_address",
+                "value": null
+              },
+              {
+                "field": "basis_of_knowledge_for_each_paragraph",
+                "value": null
+              },
+              {
+                "field": "incident_dates",
+                "value": null
+              }
+            ],
+            "blockers": [],
+            "review_requirements": [],
+            "court_compliance_status": "not_validated",
+            "execution_status": "not_sworn_or_signed"
+          },
+          "evidence_inventory": {
+            "items": [],
+            "notice": "Inventory of submitted attachments and links only. Contents and authenticity have not been examined.",
+            "no_evidence_submitted": true
+          },
+          "lawyer_clarification_questions": [
+            "Can you provide the exact dates when the stop request was made and when the unwanted messages were received?"
+          ],
+          "review_checklist": [
+            "Confirm each factual statement with the survivor, including whose knowledge it reflects.",
+            "Resolve missing identity details and jurisdiction-specific template requirements.",
+            "Review legal references and tentative classifications separately from the affidavit facts.",
+            "Inspect supporting evidence; do not treat an inventory as verification.",
+            "Arrange any required signing or swearing through the appropriate process."
+          ]
+        },
+        "retrieved_sources": [
+          {
+            "source_id": "Fictional Cedar rule (not law) (cfa://fixture-store/fixture-document)",
+            "source_version": "test-v1:1614c8081f3411462fe37b4123fd560dba419b2ac52fcdd47b60443c3110dc5d",
+            "text": "[FICTIONAL TEST] ADABA CEDAR RULE \u2014 NOT LAW Reference: CFA-CEDAR-3816 Jurisdiction: TEST only. Version: test-v1. This is an invented rule for verifying the Adaba assessment workflow. It is not Nigerian law or legal advice. In this fictional exercise, the category \"Fictional repeated unwanted contact\" may apply when someone clearly asks another person to stop contacting them and receives at least two more unwanted messages afterward. The reviewer should record the stop request and the later messages, and ask for missing dates or context. Evidence uploads are optional. Do not assume the reported events are proven. No penalty, police reporting requirement or court deadline is specified."
+          }
+        ]
+      },
+      "model_id": "cfa/bedrock-amazon-nova-lite-v1-0",
+      "prompt_version": "natural-report-cfa-v3"
+    }
+  },
+  "unresolved_jurisdiction": {
+    "status": "complete",
+    "error_code": null,
+    "assessment": {
+      "id": "ffb3d945-6dee-47c8-9e06-ce0b5e000aca",
+      "context": {
+        "library_id": "fictional-cfa-pilot",
+        "library_version": "test-v1",
+        "jurisdictions": [],
+        "jurisdiction_status": "needs_clarification",
+        "report_language": "und",
+        "output_language": "en"
+      },
+      "result": {
+        "schema_version": "1",
+        "review_status": "pending_human_review",
+        "summary": [
+          {
+            "text": "The reporter asked an invented sender to stop contacting them. Despite this request, the sender sent two more unwanted messages.",
+            "references": [
+              {
+                "item_id": "testimony:e43bf5a3-4287-4700-88e2-93c98ffaf077",
+                "quote": "[FICTIONAL TEST] Yesterday I asked an invented sender to stop contacting me. After that request, the sender sent me two more unwanted messages. I have no evidence files ready."
+              }
+            ]
+          }
+        ],
+        "timeline": [
+          {
+            "text": "The reporter asked the sender to stop contacting them.",
+            "references": [
+              {
+                "item_id": "testimony:e43bf5a3-4287-4700-88e2-93c98ffaf077",
+                "quote": "[FICTIONAL TEST] Yesterday I asked an invented sender to stop contacting me. After that request, the sender sent me two more unwanted messages. I have no evidence files ready."
+              }
+            ],
+            "reported_time": "Yesterday",
+            "date_precision": "approximate"
+          },
+          {
+            "text": "The sender sent two more unwanted messages after the request.",
+            "references": [
+              {
+                "item_id": "testimony:e43bf5a3-4287-4700-88e2-93c98ffaf077",
+                "quote": "[FICTIONAL TEST] Yesterday I asked an invented sender to stop contacting me. After that request, the sender sent me two more unwanted messages. I have no evidence files ready."
+              }
+            ],
+            "reported_time": "After that request",
+            "date_precision": "approximate"
+          }
+        ],
+        "possible_violations": [],
+        "clarification_questions": [
+          "What jurisdiction applies to this case?",
+          "Are there any applicable laws or regulations that could be relevant to this situation?"
+        ],
+        "limitations": [
+          "No applicable approved affidavit template is selected.",
+          "No legal passages were supplied.",
+          "The jurisdiction needs clarification.",
+          "No image, audio, video, or external link content was examined.",
+          "No approved applicable legal passages were available; no violations were suggested.",
+          "Controlled fictional pilot. Any suggested categories refer to invented test rules, not real law."
+        ],
+        "unprocessed_evidence_ids": [],
+        "affidavit_statements": [
+          {
+            "text": "I asked the sender to stop contacting me. Despite my request, the sender sent two more unwanted messages.",
+            "references": [
+              {
+                "item_id": "testimony:e43bf5a3-4287-4700-88e2-93c98ffaf077",
+                "quote": "[FICTIONAL TEST] Yesterday I asked an invented sender to stop contacting me. After that request, the sender sent me two more unwanted messages. I have no evidence files ready."
+              }
+            ]
+          }
+        ],
+        "case_preparation": {
+          "version": "2",
+          "review_status": "pending_human_review",
+          "affidavit": {
+            "status": "draft_for_review",
+            "drafting_mode": "generic_fallback",
+            "title": "Affidavit \u2014 unsworn draft",
+            "heading_lines": [],
+            "sections": [
+              {
+                "heading": "Statement of facts",
+                "content": "facts",
+                "text": "1. I asked the sender to stop contacting me. Despite my request, the sender sent two more unwanted messages."
+              },
+              {
+                "heading": "Details to confirm",
+                "content": "missing_details",
+                "text": "deponent_full_name: [TO BE CONFIRMED]\ndeponent_address: [TO BE CONFIRMED]\nbasis_of_knowledge_for_each_paragraph: [TO BE CONFIRMED]"
+              },
+              {
+                "heading": "Execution",
+                "content": "execution_placeholder",
+                "text": "[Signing and any required swearing to be arranged after legal review.]"
+              }
+            ],
+            "rendered_text": "UNSWORN DRAFT \u2014 requires survivor confirmation and lawyer review; not ready for signing or filing.\n\nAffidavit \u2014 unsworn draft\n\nStatement of facts\n1. I asked the sender to stop contacting me. Despite my request, the sender sent two more unwanted messages.\n\nDetails to confirm\ndeponent_full_name: [TO BE CONFIRMED]\ndeponent_address: [TO BE CONFIRMED]\nbasis_of_knowledge_for_each_paragraph: [TO BE CONFIRMED]\n\nExecution\n[Signing and any required swearing to be arranged after legal review.]",
+            "notice": "UNSWORN DRAFT \u2014 requires survivor confirmation and lawyer review; not ready for signing or filing.",
+            "template": null,
+            "paragraphs": [
+              {
+                "number": 1,
+                "text": "I asked the sender to stop contacting me. Despite my request, the sender sent two more unwanted messages.",
+                "references": [
+                  {
+                    "item_id": "testimony:e43bf5a3-4287-4700-88e2-93c98ffaf077",
+                    "quote": "[FICTIONAL TEST] Yesterday I asked an invented sender to stop contacting me. After that request, the sender sent me two more unwanted messages. I have no evidence files ready."
+                  }
+                ],
+                "knowledge_basis": "requires_survivor_confirmation"
+              }
+            ],
+            "missing_fields": [
+              {
+                "field": "deponent_full_name",
+                "value": null
+              },
+              {
+                "field": "deponent_address",
+                "value": null
+              },
+              {
+                "field": "basis_of_knowledge_for_each_paragraph",
+                "value": null
+              }
+            ],
+            "blockers": [],
+            "review_requirements": [
+              "Confirm the applicable jurisdiction.",
+              "Generic draft: a lawyer must adapt it to the applicable jurisdiction and court requirements."
+            ],
+            "court_compliance_status": "not_validated",
+            "execution_status": "not_sworn_or_signed"
+          },
+          "evidence_inventory": {
+            "items": [],
+            "notice": "Inventory of submitted attachments and links only. Contents and authenticity have not been examined.",
+            "no_evidence_submitted": true
+          },
+          "lawyer_clarification_questions": [
+            "What jurisdiction applies to this case?",
+            "Are there any applicable laws or regulations that could be relevant to this situation?"
+          ],
+          "review_checklist": [
+            "Confirm each factual statement with the survivor, including whose knowledge it reflects.",
+            "Resolve missing identity details and jurisdiction-specific template requirements.",
+            "Review legal references and tentative classifications separately from the affidavit facts.",
+            "Inspect supporting evidence; do not treat an inventory as verification.",
+            "Arrange any required signing or swearing through the appropriate process."
+          ]
+        },
+        "retrieved_sources": []
+      },
+      "model_id": "cfa/bedrock-amazon-nova-lite-v1-0",
+      "prompt_version": "natural-report-cfa-v3"
+    }
+  }
+}

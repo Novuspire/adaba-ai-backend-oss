@@ -1,0 +1,38 @@
+# Git
+.git
+.gitignore
+
+# Python caches & build
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Virtual environment
+.venv/
+
+# Environment variables & local secrets
+.env
+.env.*
+!.env.example
+
+# Local SQLite databases
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Exclude local documentation, hidden workspace files and asset sidecars.
+/.*
+!.env.example
+docs/
+*.md
+!README.md
+*.webp.json

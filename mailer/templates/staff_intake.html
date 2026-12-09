@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}{{ heading }} | {{ theme.brand_name }}{% endblock %}
+
+{% block preheader %}
+<div style="display: none; max-height: 0; max-width: 0; opacity: 0; overflow: hidden; mso-hide: all;" aria-hidden="true">{{ body }}</div>
+{% endblock %}
+
+{% block content %}
+<h1 style="margin: 0 0 14px; color: {{ theme.primary_navy }}; font-size: 27px; line-height: 1.2; letter-spacing: -0.5px;">{{ heading }}</h1>
+<p style="margin: 0 0 22px; color: {{ theme.text_primary }}; font-size: 16px; line-height: 1.55;">{{ body }}</p>
+<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+  <tr>
+    <td style="padding: 13px 16px; background-color: {{ theme.soft_blue }}; border-radius: 6px; color: {{ theme.primary_navy }}; font-size: 14px; line-height: 1.4;">
+      Case reference <strong>{{ case_no }}</strong>
+      {% if submitted_label %}<br />Report submitted <strong>{{ submitted_label }}</strong>{% endif %}
+    </td>
+  </tr>
+</table>
+<table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin-top: 22px;">
+  <tr>
+    <td bgcolor="{{ theme.primary_navy }}" style="border-radius: 8px; mso-padding-alt: 13px 22px;">
+      <a href="{{ url }}" style="display: inline-block; padding: 13px 22px; color: #FFFFFF; font-size: 15px; font-weight: 700; line-height: 1.4; text-decoration: none;">{{ action }}</a>
+    </td>
+  </tr>
+</table>
+{% endblock %}

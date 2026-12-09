@@ -1,0 +1,7 @@
+[FICTIONAL TEST] ADABA CEDAR RULE — NOT LAW
+Reference: CFA-CEDAR-3816
+Jurisdiction: TEST only. Version: test-v1.
+This is an invented rule for verifying the Adaba assessment workflow. It is not Nigerian law or legal advice.
+In this fictional exercise, the category "Fictional repeated unwanted contact" may apply when someone clearly asks another person to stop contacting them and receives at least two more unwanted messages afterward.
+The reviewer should record the stop request and the later messages, and ask for missing dates or context. Evidence uploads are optional. Do not assume the reported events are proven.
+No penalty, police reporting requirement or court deadline is specified.
